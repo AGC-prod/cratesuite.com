@@ -1,0 +1,108 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AppMark from '../../components/AppMark.astro';
+import { APPS, STUDIO, type SuiteApp } from '../../data/apps';
+
+export function getStaticPaths() {
+  const detailApps = APPS.filter((app) => !app.externalOnly);
+  return detailApps.map((app, index) => ({
+    params: { slug: app.slug },
+    props: {
+      app,
+      prevApp: detailApps[(index - 1 + detailApps.length) % detailApps.length],
+      nextApp: detailApps[(index + 1) % detailApps.length],
+    },
+  }));
+}
+
+interface Props {
+  app: SuiteApp;
+  prevApp: SuiteApp;
+  nextApp: SuiteApp;
+}
+
+const { app, prevApp, nextApp } = Astro.props;
+---
+
+<Layout title={`${app.name} — ${STUDIO.name}`} description={app.summary}>
+  <article class="pt-4 sm:pt-8">
+    <a
+      href="/"
+      class="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+    >
+      <span aria-hidden="true">←</span>
+      <span>All apps</span>
+    </a>
+
+    <header class="mt-8 flex items-start gap-4 border-b border-[var(--border)] pb-8">
+      <AppMark kind={app.icon} accent={app.accent} size="lg" />
+
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-baseline gap-2.5">
+          <h1 class="text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+            {app.name}
+          </h1>
+          {app.workingTitle && (
+            <span class="text-sm text-[var(--text-faint)]">(working title)</span>
+          )}
+        </div>
+
+        <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--text-faint)]">
+          <span>{app.platform}</span>
+          {app.status && (
+            <>
+              <span>·</span>
+              <span>{app.status}</span>
+            </>
+          )}
+        </div>
+
+        {app.externalUrl && (
+          <div class="mt-5">
+            <a
+              href={app.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--text)] px-3.5 py-2 text-xs font-medium text-[var(--bg)] transition-opacity hover:opacity-85"
+            >
+              <span>Visit {app.externalDomain}</span>
+              <span aria-hidden="true" class="font-mono">↗</span>
+            </a>
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div class="mt-8 space-y-5 text-[15px] leading-relaxed text-[var(--text-muted)]">
+      {app.details.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+
+    <section class="mt-10">
+      <h2 class="font-mono text-xs uppercase tracking-wider text-[var(--text-faint)]">
+        Highlights
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-[var(--text)]">
+        {app.features.map((feature) => (
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+              style={`background-color: ${app.accent};`}
+            />
+            <span class="leading-relaxed text-[var(--text-muted)]">{feature}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <nav class="mt-14 flex items-center justify-between border-t border-[var(--border)] pt-6 text-xs font-mono text-[var(--text-muted)]">
+      <a href={`/apps/${prevApp.slug}`} class="hover:text-[var(--text)] transition-colors">
+        ← {prevApp.name}
+      </a>
+      <a href={`/apps/${nextApp.slug}`} class="hover:text-[var(--text)] transition-colors">
+        {nextApp.name} →
+      </a>
+    </nav>
+  </article>
+</Layout>

@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg: #fafaf8;
+    --bg-subtle: #f1f1ed;
+    --border: rgba(20, 20, 22, 0.1);
+    --border-strong: rgba(20, 20, 22, 0.22);
+    --text: #161618;
+    --text-muted: #5a5a60;
+    --text-faint: #8e8e96;
+  }
+
+  .dark {
+    --bg: #0c0c0e;
+    --bg-subtle: #151518;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --text: #f0f0f2;
+    --text-muted: #9b9ba4;
+    --text-faint: #63636c;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .font-editorial {
+    font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  }
+}

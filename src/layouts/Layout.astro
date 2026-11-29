@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { STUDIO } from '../data/apps';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = STUDIO.name,
+  description = STUDIO.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/crate-logo.png" />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('cratesuite-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg)] text-[var(--text)]">
+    <div class="mx-auto flex min-h-screen max-w-2xl flex-col px-6 sm:px-8">
+      <header class="flex items-center justify-between py-8 sm:py-10">
+        <a href="/" class="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text)]">
+          <img
+            src="/crate-logo.png"
+            alt=""
+            width="20"
+            height="24"
+            class="h-[24px] w-auto shrink-0 object-contain"
+          />
+          <span>Crate Suite</span>
+        </a>
+
+        <ThemeToggle />
+      </header>
+
+      <main class="flex-1">
+        <slot />
+      </main>
+
+      <footer class="mt-20 border-t border-[var(--border)] py-8 text-xs text-[var(--text-faint)] flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <span>Crate Suite · Los Angeles, CA</span>
+        <span class="font-mono">cratesuite.com</span>
+      </footer>
+    </div>
+  </body>
+</html>
