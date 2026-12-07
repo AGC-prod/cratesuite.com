@@ -63,7 +63,7 @@ export const APPS: SuiteApp[] = [
     summary:
       'A lightweight monitor calibration helper for on-set viewing.',
     details: [
-      'TrueNit is a lightweight monitor calibration helper for on-set viewing, built for SmallHD monitors.',
+      'TrueNit is a lightweight monitor calibration helper for on-set viewing.',
       'It measures your monitor with a colorimeter, builds a 3D LUT for its calibration slot, checks its own work, and keeps every LUT and report for every monitor you own.',
     ],
     features: [
@@ -72,9 +72,9 @@ export const APPS: SuiteApp[] = [
       'Automated post-calibration verification pass',
       'Per-monitor archive of every LUT and report',
     ],
-    platform: 'macOS · SmallHD',
-    externalUrl: 'https://truenit.com',
-    externalDomain: 'truenit.com',
+    platform: 'macOS',
+    externalUrl: 'https://truenit.app',
+    externalDomain: 'truenit.app',
     accent: '#007AFF',
     icon: 'truenit',
   },
@@ -83,7 +83,7 @@ export const APPS: SuiteApp[] = [
     name: 'ReframeEngine',
     group: 'Film & Video',
     summary:
-      'Intelligently reframe and deliver your videos for different aspect ratios in one click.',
+      'Drop a cut. Deliver every ratio. Create painless multi-aspect exports for every platform.',
     details: [
       'ReframeEngine takes a finished video and automatically reframes it for multiple aspect ratios—so delivering vertical, square, and portrait cuts doesn’t mean re-keyframing every shot by hand.',
     ],
@@ -92,8 +92,10 @@ export const APPS: SuiteApp[] = [
       'Multi-aspect-ratio delivery (16:9, 9:16, 4:5, 1:1)',
       'One-click export workflow',
     ],
-    platform: 'Video Tool',
+    platform: 'macOS · iPadOS · iOS',
     status: 'In development',
+    externalUrl: 'https://reframeengine.app',
+    externalDomain: 'reframeengine.app',
     accent: '#059669',
     icon: 'reframe',
   },
